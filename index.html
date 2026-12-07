@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Văn Tiến Tú · Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap">
+<style>
+/* VOICE: a confident developer's showcase, product-first, little chrome
+   IDEA: a phone stand on a shop counter — real screens held up for inspection
+   PICTURE: real app screens in phone frames, overlapping in the hero, in rows per project
+   COLOUR and TYPE: navy ink and paper white, gold shared by both clients; each project wears its own band (BBIVA navy, handbook red); Be Vietnam Pro
+   LAYOUT: hero with phones, then one chapter per project: band, phone row, what made it work on mobile */
+:root{color-scheme:light dark;--bg:light-dark(#f6f8fb,#0a1424);--paper:light-dark(#fff,#111e33);--ink:light-dark(#0B1F3A,#e9eef6);--mute:light-dark(#53677d,#9fb0c4);--line:light-dark(#dce5ee,#22324a);--navy:#0B1F3A;--gold:#C9A227;--goldtext:light-dark(#8a6a08,#e2c25a);--red:#B3221F}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+html:not([lang=en]) .en,html[lang=en] .vi{display:none}
+h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0}h2{font-size:clamp(28px,3.6vw,42px);font-weight:800}h3{font-size:18px;font-weight:600}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+a{color:inherit}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:0 max(5vw,16px);min-height:60px;border-bottom:1px solid #ffffff14}
+.brand{font-weight:800;white-space:nowrap;text-decoration:none;margin-right:auto;font-size:17px}.brand b{color:var(--gold);font-weight:800}
+.links{display:flex;gap:2px}
+.links a{text-decoration:none;padding:8px 12px;border-radius:8px;font-size:15px;color:#ffffffc8;white-space:nowrap}
+.links a:hover{background:#ffffff14;color:#fff}
+.lang{display:flex;border:1px solid #ffffff40;border-radius:8px;overflow:hidden;flex:none}
+.lang button{all:unset;cursor:pointer;padding:0 12px;min-height:40px;display:grid;place-items:center;font-weight:600;font-size:14px}
+.lang button[aria-pressed=true]{background:var(--gold);color:var(--navy)}
+@media(max-width:720px){.links{display:none}}
+</style>
+<nav class="nav" aria-label="Menu">
+  <a class="brand" href="#top">Văn Tiến <b>Tú</b></a>
+  <div class="links">
+    <a href="#bbiva">BBIVA Travel</a>
+    <a href="#handbook"><span class="vi">Sổ tay truyền thống</span><span class="en">Tradition Handbook</span></a>
+    <a href="#skills"><span class="vi">Kỹ năng</span><span class="en">Skills</span></a>
+  </div>
+  <div class="lang" role="group" aria-label="Language"><button id="l-vi" aria-pressed="true">VI</button><button id="l-en" aria-pressed="false">EN</button></div>
+</nav>
+
+<style>
+.hero{background:var(--navy);color:#fff;overflow:hidden;position:relative}
+.hero::before{content:"";position:absolute;width:70vw;max-width:900px;aspect-ratio:1;border-radius:50%;right:-18vw;top:-20%;background:radial-gradient(closest-side,#C9A22738,transparent)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center;position:relative}
+.hero small{display:inline-block;color:var(--gold);font-weight:600;font-size:15px}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:800;margin:12px 0 16px}
+.hero h1 .hl{color:var(--gold)}
+.hero p{font-size:17px;color:#ffffffd6;max-width:56ch;margin:0 0 24px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+.pills li{border:1px solid #ffffff38;border-radius:99px;padding:5px 14px;font-size:14px;color:#ffffffe0}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;text-decoration:none;background:var(--gold);color:var(--navy)}
+.btn.o{background:transparent;color:#fff;border:1px solid #ffffff70}
+.stage{position:relative;height:clamp(420px,48vw,560px)}
+.stage .ph{position:absolute;width:52%;max-width:270px}
+.stage .ph:first-child{left:6%;top:0;transform:rotate(-5deg);z-index:2}
+.stage .ph:last-child{right:4%;bottom:0;transform:rotate(5deg)}
+.ph img{display:block;width:100%;height:auto;border-radius:clamp(18px,2.4vw,30px);border:clamp(5px,.7vw,8px) solid #0d0d10;background:#0d0d10;box-shadow:0 30px 60px #00000066}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.stage{height:min(118vw,520px)}}
+</style>
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <small><span class="vi">Fullstack developer · thiết kế cho điện thoại trước</span><span class="en">Fullstack developer · mobile-first</span></small>
+      <h1><span class="vi">Tôi làm sản phẩm chạy tốt <span class="hl">trên điện thoại</span>, từ API tới giao diện.</span><span class="en">I build products that work <span class="hl">on the phone</span>, from the API to the screen.</span></h1>
+      <p class="vi">Hai sản phẩm: nền tảng đặt tour du lịch gồm app React Native và website kiểm thử trên 6 cỡ màn hình, cùng một app Flutter sổ tay điện tử cho đơn vị quân đội. Tôi làm trọn từ ứng dụng, backend, trang quản trị tới triển khai.</p>
+      <p class="en">Two products: a travel-booking platform with a React Native app and a website tested across six screen sizes, and a Flutter handbook app for a military unit. I build the whole thing: the app, the backend, the admin tools and deployment.</p>
+      <ul class="pills"><li>React Native · Expo</li><li>Flutter</li><li>Next.js · React</li><li>NestJS · Spring Boot</li><li>PostgreSQL · MySQL</li><li>Docker</li></ul>
+      <div class="cta"><a class="btn" href="#bbiva"><span class="vi">Xem dự án</span><span class="en">See the work</span> ↓</a><a class="btn o" href="mailto:tientu115@gmail.com">tientu115@gmail.com</a></div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="ph"><img src="img/rn-detail.jpg" width="540" height="1169" alt=""></div>
+      <div class="ph"><img src="img/trang-chu-app.jpg" width="540" height="1170" alt=""></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.proj-head{color:#fff}
+.proj-head .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.tag{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:600;background:#ffffff1f;border-radius:99px;padding:5px 14px;margin-bottom:14px}
+.proj-head p{color:#ffffffd8;font-size:17px;margin:14px 0 0;max-width:60ch}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#ffffff30;border-radius:12px;overflow:hidden}
+.facts div{padding:12px 16px;background:var(--fbg)}.facts small{display:block;font-size:13px;color:#ffffffa8}.facts strong{font-size:16px}
+.proj-head .btn{margin-top:18px}
+@media(max-width:820px){.proj-head .wrap{grid-template-columns:1fr}}
+.shelf{padding-block:28px 8px}
+.shead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:4px}.shead h3{font-size:clamp(20px,2.2vw,24px);font-weight:800}
+.pill{font-size:13px;border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:4px 12px;color:var(--mute)}
+.pn{display:flex;gap:8px;justify-content:flex-end;margin-bottom:8px}.pn button{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--paper);font-size:18px}
+.pn button:focus-visible{outline:3px solid var(--gold)}
+.phones{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(190px,1fr);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px;scrollbar-width:none}
+.phones::-webkit-scrollbar{display:none}
+.phones figure{margin:0;scroll-snap-align:start}
+.phones img{display:block;width:100%;height:auto;border-radius:24px;border:7px solid #0d0d10;background:#0d0d10;box-shadow:0 16px 34px #0b1f3a26}
+.phones figcaption{margin-top:12px;font-weight:600}.phones figcaption small{display:block;font-weight:400;color:var(--mute);font-size:14px;margin-top:2px}
+@media(min-width:900px){.pn{display:none}.phones{grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));overflow:visible;scroll-snap-type:none}.phones img{border-radius:20px;border-width:6px}.phones figcaption small{font-size:13.5px}}
+.note{font-size:13px;color:var(--mute);margin:6px 0 0}
+.sub{font-size:clamp(22px,2.4vw,28px);font-weight:800;margin:40px 0 18px}
+.checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.checks div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px}
+.checks b{display:block;font-size:clamp(24px,2.6vw,30px);font-weight:800;color:var(--accent);line-height:1.1;margin-bottom:6px}
+.checks p{margin:6px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:900px){.checks{grid-template-columns:1fr 1fr}}@media(max-width:560px){.checks{grid-template-columns:1fr}}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:40px}
+.cols .sub{margin-top:0}
+.list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.list li{padding:12px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}
+.list li::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--accent);margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:4px 10px;font-size:14px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+</style>
+
+<section id="bbiva" style="--accent:light-dark(#125bd1,#6ea0f0);--fbg:#13305a">
+  <div class="band proj-head" style="background:var(--navy);border-top:1px solid #ffffff14">
+    <div class="wrap">
+      <div>
+        <span class="tag"><span class="vi">Dự án 01 · 11/2026 – nay</span><span class="en">Project 01 · Nov 2026 – now</span></span>
+        <h2><span class="vi">BBIVA Travel: đặt tour du lịch ngay trên điện thoại</span><span class="en">BBIVA Travel: booking a trip from your phone</span></h2>
+        <p class="vi">Nền tảng của một công ty lữ hành gồm app React Native, website và trang admin dùng chung một API. Khách tìm tour, xem lịch trình, chọn ngày khởi hành và gửi yêu cầu đặt chỗ không cần tài khoản. Nhân viên nhận yêu cầu qua Zalo và email.</p>
+        <p class="en">A tour operator's platform: a React Native app, a website and an admin app on one API. Travellers search tours, read itineraries, pick a departure and send a booking request without signing up; staff get it on Zalo and email.</p>
+        <a class="btn" href="https://bbivatravel.com">bbivatravel.com ↗</a>
+      </div>
+      <div class="facts">
+        <div><small><span class="vi">Vai trò</span><span class="en">Role</span></small><strong>Fullstack</strong></div>
+        <div><small><span class="vi">Trạng thái</span><span class="en">Status</span></small><strong><span class="vi">Đang vận hành</span><span class="en">Live</span></strong></div>
+        <div><small>Mobile · Web</small><strong>React Native · Next.js</strong></div>
+        <div><small>Backend</small><strong>NestJS 12 · PostgreSQL</strong></div>
+      </div>
+    </div>
+  </div>
+  <div class="band" style="padding-top:8px">
+    <div class="wrap">
+      <div class="shelf">
+        <div class="shead"><h3><span class="vi">App React Native</span><span class="en">React Native app</span></h3><span class="pill">Expo SDK 58 · Expo Router · TypeScript</span></div>
+        <div class="pn"><button data-dir="-1" aria-label="Previous">←</button><button data-dir="1" aria-label="Next">→</button></div>
+        <div class="phones" tabindex="0" aria-label="BBIVA React Native app">
+          <figure><img src="img/rn-home.jpg" width="540" height="1169" alt="Trang chủ app" loading="lazy"><figcaption><span class="vi">Trang chủ</span><span class="en">Home</span><small class="vi">Tìm điểm đến, nhóm tour, tour nổi bật vuốt ngang</small><small class="en">Destination search, tour groups, swipeable featured tours</small></figcaption></figure>
+          <figure><img src="img/rn-list.jpg" width="540" height="1169" alt="Danh sách tour và bộ lọc" loading="lazy"><figcaption><span class="vi">Danh sách và bộ lọc</span><span class="en">List &amp; filters</span><small class="vi">Bộ lọc nằm trên route, mở lại bằng deep link</small><small class="en">Filters live in the route, reopened by deep link</small></figcaption></figure>
+          <figure><img src="img/rn-detail.jpg" width="540" height="1169" alt="Chi tiết tour" loading="lazy"><figcaption><span class="vi">Chi tiết tour</span><span class="en">Tour detail</span><small class="vi">Lịch trình theo ngày, giá cố định ở đáy</small><small class="en">Day-by-day itinerary, price pinned to the bottom</small></figcaption></figure>
+          <figure><img src="img/rn-booking.jpg" width="540" height="1169" alt="Đặt tour chọn lịch" loading="lazy"><figcaption><span class="vi">Đặt tour: chọn lịch</span><span class="en">Booking: pick a date</span><small class="vi">Modal theo tháng, khóa ngày hết chỗ</small><small class="en">Month view, full dates locked</small></figcaption></figure>
+          <figure><img src="img/rn-done.jpg" width="540" height="1169" alt="Đã gửi yêu cầu" loading="lazy"><figcaption><span class="vi">Gửi yêu cầu</span><span class="en">Request sent</span><small class="vi">Gửi lại không tạo yêu cầu trùng</small><small class="en">Retries never create duplicates</small></figcaption></figure>
+        </div>
+        <p class="note vi">Bản demo chạy trên dữ liệu mẫu, sẵn sàng nối API BBIVA (danh sách, chi tiết, lịch khởi hành, gửi yêu cầu).</p>
+        <p class="note en">Demo build on sample data, wired for the BBIVA API (list, detail, departures, request intake).</p>
+      </div>
+
+      <div class="shelf">
+        <div class="shead"><h3><span class="vi">Website mobile-first</span><span class="en">Mobile-first website</span></h3><span class="pill">bbivatravel.com</span></div>
+        <div class="pn"><button data-dir="-1" aria-label="Previous">←</button><button data-dir="1" aria-label="Next">→</button></div>
+        <div class="phones" tabindex="0" aria-label="BBIVA screens">
+          <figure><img src="img/bbiva-home.jpg" width="540" height="1169" alt="Trang chủ BBIVA trên điện thoại" loading="lazy"><figcaption><span class="vi">Trang chủ</span><span class="en">Home</span><small class="vi">Tìm tour theo điểm đến, điểm khởi hành, kiểu tour</small><small class="en">Search by destination, departure city and style</small></figcaption></figure>
+          <figure><img src="img/bbiva-list.jpg" width="540" height="1169" alt="Danh sách tour có bộ lọc" loading="lazy"><figcaption><span class="vi">Danh sách tour</span><span class="en">Tour list</span><small class="vi">Bộ lọc thu gọn, lưu trên URL để chia sẻ</small><small class="en">Collapsible filters kept in the URL for sharing</small></figcaption></figure>
+          <figure><img src="img/bbiva-detail.jpg" width="540" height="1169" alt="Chi tiết tour" loading="lazy"><figcaption><span class="vi">Chi tiết tour</span><span class="en">Tour detail</span><small class="vi">Giá và nút đặt tour luôn nằm ở đáy màn hình</small><small class="en">Price and booking button pinned to the bottom</small></figcaption></figure>
+          <figure><img src="img/bbiva-booking.jpg" width="540" height="1169" alt="Đặt tour bước 1" loading="lazy"><figcaption><span class="vi">Đặt tour 2 bước</span><span class="en">Two-step booking</span><small class="vi">Chọn lịch, rồi nhập thông tin liên hệ</small><small class="en">Pick a departure, then add contact details</small></figcaption></figure>
+        </div>
+      </div>
+
+      <h3 class="sub"><span class="vi">Làm cho điện thoại trước</span><span class="en">Built for the phone first</span></h3>
+      <div class="checks">
+        <div><b>156</b><span class="vi">lượt kiểm tra bố cục tự động</span><span class="en">automated layout checks</span><p class="vi">22 trang công khai và 4 trang admin, mỗi trang thử ở 320, 375, 390, 430, 768 và 1024px bằng Playwright với thao tác chạm.</p><p class="en">22 public routes and 4 admin pages at 320, 375, 390, 430, 768 and 1024px, driven by Playwright with touch input.</p></div>
+        <div><b>44px</b><span class="vi">vùng chạm tối thiểu</span><span class="en">minimum tap target</span><p class="vi">Ô nhập 16px để iOS không tự phóng to, checkbox 24px, nút lọc và tìm kiếm không nhỏ hơn 44px.</p><p class="en">16px inputs so iOS doesn't zoom, 24px checkboxes, 44px filter and search controls.</p></div>
+        <div><b>axe</b><span class="vi">kiểm tra trợ năng</span><span class="en">accessibility checks</span><p class="vi">Kiểm tra mọi trạng thái: menu mở, liên hệ nhanh, lịch đặt tour, form góp ý. Nhấn Escape để đóng, focus quay về đúng chỗ.</p><p class="en">Every state checked, including open menus, quick contact, the booking calendar and feedback form, with Escape to close and focus returned.</p></div>
+        <div><b>2</b><span class="vi">bước đặt tour, không mất dữ liệu</span><span class="en">booking steps, nothing lost</span><p class="vi">Đổi lịch hoặc đóng rồi mở lại vẫn giữ những gì khách đã nhập: số người lớn, trẻ em, tuổi trẻ em.</p><p class="en">Changing the date or closing the dialog keeps the draft: adults, children and their ages.</p></div>
+        <div><b>URL</b><span class="vi">bộ lọc chia sẻ được</span><span class="en">shareable filters</span><p class="vi">Kết quả lọc nằm trên đường dẫn. Khách gửi qua Zalo hay Messenger, người nhận mở ra đúng danh sách đó.</p><p class="en">Filters live in the link, so a list sent over Zalo or Messenger opens exactly as it was.</p></div>
+        <div><b>Admin</b><span class="vi">dùng được trên điện thoại</span><span class="en">usable on a phone</span><p class="vi">Dưới 1000px, bảng tour chuyển thành các hàng nội dung. Menu admin neo dưới thanh trên, cuộn riêng, nút đóng luôn hiện.</p><p class="en">Below 1000px the tour table becomes readable rows; the admin menu anchors under a sticky bar with its toggle always visible.</p></div>
+      </div>
+
+      <div class="cols">
+        <div>
+          <h3 class="sub"><span class="vi">Phía sau màn hình</span><span class="en">Behind the screens</span></h3>
+          <ul class="list">
+            <li><span class="vi">CMS cho tour, bài viết, FAQ, trang dịch vụ: lưu nháp, xuất bản, gỡ, lưu trữ, xem lịch sử và khôi phục phiên bản cũ.</span><span class="en">CMS for tours, articles, FAQs and service pages: draft, publish, unpublish, archive, history and restore.</span></li>
+            <li><span class="vi">Lịch khởi hành lặp theo tuần hoặc nhập tay, giá riêng cho từng lịch, trạng thái còn chỗ hoặc hết chỗ.</span><span class="en">Weekly or manual departures with per-date pricing and open/full status.</span></li>
+            <li><span class="vi">Yêu cầu của khách đi qua 6 trạng thái. Mỗi thay đổi lưu người sửa và giá trị trước/sau, có kiểm tra phiên bản để hai nhân viên không ghi đè nhau.</span><span class="en">Customer requests move through six states; every change is logged with who and before/after, with version checks so two staff can't overwrite each other.</span></li>
+            <li><span class="vi">Báo yêu cầu mới qua Zalo và email. Có chiến dịch email ưu đãi.</span><span class="en">New-request alerts on Zalo and email, plus promotional email campaigns.</span></li>
+            <li><span class="vi">26 migration PostgreSQL, phân quyền admin/nhân viên, giới hạn tần suất gửi form, kiểm tra dữ liệu chặt cho mọi request.</span><span class="en">26 PostgreSQL migrations, admin/staff roles, form rate limits and strict input validation.</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="sub">Stack</h3>
+          <div class="chips"><span>React Native 0.88</span><span>Expo SDK 58</span><span>Expo Router</span><span>expo-image</span><span>Next.js 16</span><span>React 19</span><span>TypeScript</span><span>CSS · design tokens</span><span>npm workspaces</span><span>NestJS 12</span><span>Node.js 24</span><span>PostgreSQL</span><span>Zod</span><span>Playwright</span><span>axe-core</span><span>Docker</span><span>Nginx</span><span>GitHub Actions</span></div>
+          <p class="note vi" style="margin-top:16px">App React Native, hai ứng dụng Next.js (web khách hàng và admin) và một API NestJS riêng. App và web gọi cùng endpoint, cùng schema gửi yêu cầu.</p>
+          <p class="note en" style="margin-top:16px">A React Native app, two Next.js apps (customer web and admin) and a separate NestJS API; app and web hit the same endpoints and request schema.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="handbook" style="--accent:light-dark(#B3221F,#ef6a5f);--fbg:#951c1a">
+  <div class="band proj-head" style="background:var(--red)">
+    <div class="wrap">
+      <div>
+        <span class="tag"><span class="vi">Dự án 02 · 01/2026 – 09/2026</span><span class="en">Project 02 · Jan – Sep 2026</span></span>
+        <h2><span class="vi">Sổ tay điện tử Giáo dục truyền thống cho một đơn vị quân đội</span><span class="en">A digital tradition handbook for a military unit</span></h2>
+        <p class="vi">Ứng dụng di động giúp cán bộ, chiến sĩ đọc lịch sử đơn vị, nét tiêu biểu, hồ sơ anh hùng và thủ trưởng, nghe ca khúc truyền thống. Một số mục mở cho khách xem không cần đăng nhập. Tôi làm trọn bộ: app, API và trang quản trị để bộ phận biên tập cập nhật nội dung.</p>
+        <p class="en">A mobile app where officers and soldiers read the unit's history, notable traits, profiles of heroes and commanders, and play traditional songs; some sections are open to guests. I built all of it: the app, the API and the web console editors use to keep it current.</p>
+      </div>
+      <div class="facts">
+        <div><small><span class="vi">Vai trò</span><span class="en">Role</span></small><strong><span class="vi">Fullstack, làm một mình</span><span class="en">Fullstack, solo</span></strong></div>
+        <div><small><span class="vi">Trạng thái</span><span class="en">Status</span></small><strong><span class="vi">Đang vận hành</span><span class="en">Live</span></strong></div>
+        <div><small><span class="vi">Sản phẩm</span><span class="en">Deliverables</span></small><strong><span class="vi">App mobile · API · Web admin</span><span class="en">Mobile app · API · Admin web</span></strong></div>
+        <div><small>Mobile · Backend</small><strong>Flutter · Spring Boot</strong></div>
+      </div>
+    </div>
+  </div>
+  <div class="band" style="padding-top:8px">
+    <div class="wrap">
+      <div class="shelf">
+        <div class="pn"><button data-dir="-1" aria-label="Previous">←</button><button data-dir="1" aria-label="Next">→</button></div>
+        <div class="phones" tabindex="0" aria-label="Handbook screens">
+          <figure><img src="img/dang-nhap-app.jpg" width="540" height="1170" alt="Màn hình đăng nhập" loading="lazy"><figcaption><span class="vi">Đăng nhập</span><span class="en">Sign-in</span><small class="vi">Tài khoản được cấp, hoặc vào với vai trò khách</small><small class="en">Issued account, or continue as guest</small></figcaption></figure>
+          <figure><img src="img/trang-chu-app.jpg" width="540" height="1170" alt="Trang chủ ứng dụng" loading="lazy"><figcaption><span class="vi">Trang chủ</span><span class="en">Home</span><small class="vi">Các mục do quản trị viên cấu hình và sắp xếp</small><small class="en">Sections configured and ordered by admins</small></figcaption></figure>
+          <figure><img src="img/truyen-thong-app.jpg" width="540" height="1170" alt="Danh sách bài viết truyền thống" loading="lazy"><figcaption><span class="vi">Truyền thống</span><span class="en">Traditions</span><small class="vi">Bài viết theo danh mục, có tìm kiếm</small><small class="en">Articles by category, with search</small></figcaption></figure>
+          <figure><img src="img/thu-truong.jpg" width="540" height="1170" alt="Hồ sơ thủ trưởng" loading="lazy"><figcaption><span class="vi">Hồ sơ thủ trưởng</span><span class="en">Commander profiles</span><small class="vi">Quân hàm, chức vụ, thời gian tại chức</small><small class="en">Rank, position and tenure</small></figcaption></figure>
+        </div>
+        <p class="note vi">Vì lý do bảo mật, tên đơn vị, phù hiệu, quân hàm, chức vụ và thông tin hạ tầng đã được ẩn. Tên người trong ảnh là tên giả.</p>
+        <p class="note en">For security reasons the unit name, insignia, ranks, positions and infrastructure details are hidden; names shown are fictitious.</p>
+      </div>
+
+      <style>
+      .dash{margin:28px 0 0;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+      .dash img{display:block;width:100%;height:auto}
+      .dash figcaption{padding:12px 16px;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+      </style>
+      <figure class="dash">
+        <img src="img/dashboard-web.jpg" width="1500" height="519" alt="Dashboard trang quản trị" loading="lazy">
+        <figcaption><span class="vi">Trang quản trị: số liệu nội dung, biểu đồ theo tháng và lượt truy cập từ ứng dụng.</span><span class="en">Admin console: content totals, monthly chart and app traffic.</span></figcaption>
+      </figure>
+
+      <div class="cols">
+        <div>
+          <h3 class="sub"><span class="vi">App và hệ thống phía sau</span><span class="en">The app and what powers it</span></h3>
+          <ul class="list">
+            <li><span class="vi">App Flutter cho khách và thành viên: đăng nhập bằng tài khoản được cấp hoặc vào với vai trò khách, đọc bài, xem hồ sơ, nghe nhạc, ghi chú cá nhân.</span><span class="en">A Flutter app for guests and members: sign in with an issued account or as a guest, read articles, browse profiles, play songs, keep personal notes.</span></li>
+            <li><span class="vi">Một API chung cho app và trang quản trị. Mọi phản hồi cùng một định dạng, lỗi có mã và thông điệp tiếng Việt, nên app chỉ cần một chỗ xử lý lỗi.</span><span class="en">One API for the app and the console, with one response shape and coded Vietnamese errors, so the app has a single error path.</span></li>
+            <li><span class="vi">Bố cục trang chủ app cấu hình được: kéo thả thứ tự, bật/tắt từng mục cho khách, không cần phát hành bản app mới.</span><span class="en">The app's home layout is configurable: drag to reorder and toggle guest access per section, with no new app release.</span></li>
+            <li><span class="vi">Nội dung truyền thống, nét tiêu biểu, sơ đồ lịch sử, tin tức có danh mục 2 cấp, soạn rich text, ẩn/hiện và sắp thứ tự.</span><span class="en">Traditions, notable traits, history diagram and news use two-level categories, rich text, visibility and ordering.</span></li>
+            <li><span class="vi">Hồ sơ thủ trưởng, anh hùng, chiến sĩ, tập thể. Ca khúc kèm lời và file nghe. Sổ ghi chú riêng cho từng tài khoản.</span><span class="en">Profiles of commanders, heroes, soldiers and units; songs with lyrics and audio; a private notebook per account.</span></li>
+            <li><span class="vi">Cho quản trị viên: phân quyền 3 cấp, báo cáo và nhật ký xuất Excel, sao lưu và khôi phục dữ liệu ngay trên giao diện.</span><span class="en">For admins: three role levels, reports and audit logs exported to Excel, backup and restore from the console.</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="sub">Stack</h3>
+          <div class="chips"><span>Flutter</span><span>Dart</span><span>Android · iOS</span><span>Java 17</span><span>Spring Boot</span><span>Spring Security</span><span>JPA</span><span>Flyway</span><span>MySQL</span><span>Apache POI</span><span>Next.js</span><span>React</span><span>TypeScript</span><span>Tailwind CSS</span><span>shadcn/ui</span><span>Docker Compose</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#skills{background:var(--paper);border-top:1px solid var(--line)}
+.sk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:24px}
+.sk h3{font-size:15px;color:var(--goldtext);margin-bottom:10px}
+.sk p{margin:10px 0 0;font-size:15px;color:var(--mute)}
+@media(max-width:860px){.sk{grid-template-columns:1fr 1fr}}@media(max-width:460px){.sk{grid-template-columns:1fr}}
+footer{background:var(--navy);color:#ffffffc8;font-size:14px;padding:24px max(5vw,16px);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+footer a{color:var(--gold);font-weight:600}
+</style>
+<section class="band" id="skills">
+  <div class="wrap">
+    <h2><span class="vi">Kỹ năng</span><span class="en">Skills</span></h2>
+    <div class="sk">
+      <div><h3><span class="vi">Mobile và giao diện</span><span class="en">Mobile &amp; UI</span></h3><div class="chips"><span>React Native · Expo</span><span>Flutter · Dart</span><span>Next.js</span><span>React</span><span>TypeScript</span><span>CSS · Tailwind</span></div><p class="vi">Responsive từ 320px, vùng chạm, safe-area, trợ năng.</p><p class="en">Responsive from 320px, tap targets, safe areas, accessibility.</p></div>
+      <div><h3>Backend</h3><div class="chips"><span>NestJS</span><span>Spring Boot</span><span>REST API</span><span>JWT</span></div><p class="vi">API thiết kế cho app di động: phân trang, định dạng phản hồi thống nhất, phân quyền.</p><p class="en">APIs shaped for mobile clients: paging, one response envelope, roles.</p></div>
+      <div><h3><span class="vi">Dữ liệu</span><span class="en">Data</span></h3><div class="chips"><span>PostgreSQL</span><span>MySQL</span><span>Flyway · SQL migration</span></div><p class="vi">Schema phát triển dần bằng migration có phiên bản.</p><p class="en">Schemas evolved through versioned migrations.</p></div>
+      <div><h3><span class="vi">Kiểm thử và vận hành</span><span class="en">Testing &amp; ops</span></h3><div class="chips"><span>Playwright</span><span>axe-core</span><span>Docker</span><span>Nginx</span><span>CI</span></div><p class="vi">Kiểm thử trình duyệt tự động, đóng gói Docker, triển khai lên VPS.</p><p class="en">Automated browser tests, Docker packaging, VPS deployment.</p></div>
+    </div>
+  </div>
+</section>
+<footer><span>© 2026 Văn Tiến Tú</span><span><a href="mailto:tientu115@gmail.com">tientu115@gmail.com</a> · <a href="https://github.com/vtientu">github.com/vtientu</a></span></footer>
+
+<script>
+{
+const root=document.documentElement,bv=document.getElementById('l-vi'),be=document.getElementById('l-en');
+const setLang=l=>{root.lang=l;bv.setAttribute('aria-pressed',l==='vi');be.setAttribute('aria-pressed',l==='en');try{localStorage.setItem('pf-lang',l)}catch(e){}};
+bv.addEventListener('click',()=>setLang('vi'));be.addEventListener('click',()=>setLang('en'));
+let saved=null;try{saved=localStorage.getItem('pf-lang')}catch(e){}
+setLang(location.hash==='#en'?'en':saved||'vi');
+for(const shelf of document.querySelectorAll('.shelf')){
+  const row=shelf.querySelector('.phones'),step=()=>row.firstElementChild.getBoundingClientRect().width+20;
+  for(const b of shelf.querySelectorAll('.pn button'))b.addEventListener('click',()=>row.scrollBy({left:step()*+b.dataset.dir,behavior:'smooth'}));
+  row.addEventListener('keydown',e=>{if(e.key==='ArrowRight')row.scrollBy({left:step()});if(e.key==='ArrowLeft')row.scrollBy({left:-step()})});
+}
+}
+</script>
+</body>
+</html>
